@@ -1,27 +1,79 @@
 <x-app-layout>
-    <x-slot name="header">
-        <h2 class="font-semibold text-xl text-gray-800 dark:text-gray-200 leading-tight">
-            {{ __('Dashboard') }}
-        </h2>
-    </x-slot>
-
     <div class="py-12">
         <div class="max-w-7xl mx-auto sm:px-6 lg:px-8">
+
+            <!-- Tarjeta para crear programas -->
             <div class="bg-white dark:bg-gray-800 overflow-hidden shadow-xl sm:rounded-lg mb-6">
-                <x-ui.card title="Gestionar Periodo Académico" description="Aquí puedes gestionar y configurar los periodos académicos para los diferentes ciclos de estudio. Usa la siguiente opción para comenzar.">
-                    <a href="{{ url('academic') }}" class="inline-block bg-blue-600 hover:bg-yellow-400 text-white font-bold py-2 px-4 rounded transition-colors duration-300">
+                <x-ui.card 
+                    title="Crear programas" 
+                    description="Gestiona los programas del periodo académico. Selecciona la opción a continuación para continuar."
+                >
+                    <a href="{{ url('course') }}" class="inline-block bg-blue-600 hover:bg-yellow-400 text-white font-bold py-2 px-4 rounded transition-colors duration-300">
                         Ir
                     </a>
                 </x-ui.card>
             </div>
-            
+
+            <!-- Tarjeta para gestionar semestres -->
             <div class="bg-white dark:bg-gray-800 overflow-hidden shadow-xl sm:rounded-lg mb-6">
-                <x-ui.card title="Gestionar Cursos" description="Gestiona los cursos y asignaturas del periodo académico actual. Selecciona la opción a continuación para continuar.">
-                    <a href="{{ url('courses') }}" class="inline-block bg-blue-600 hover:bg-yellow-400 text-white font-bold py-2 px-4 rounded transition-colors duration-300">
+                <x-ui.card 
+                    title="Gestionar semestres" 
+                    description="Gestiona los semestres, asignando el número de semestres a cada programa. Selecciona la opción a continuación para continuar."
+                >
+                    <a href="{{ url('semester') }}" class="inline-block bg-blue-600 hover:bg-yellow-400 text-white font-bold py-2 px-4 rounded transition-colors duration-300">
                         Ir
                     </a>
                 </x-ui.card>
             </div>
+
+            <!-- Tarjeta para gestionar materias -->
+            <div class="bg-white dark:bg-gray-800 overflow-hidden shadow-xl sm:rounded-lg mb-6">
+                <x-ui.card 
+                    title="Gestionar materias" 
+                    description="Gestiona las materias, configurando las materias al respectivo programa. Selecciona la opción a continuación para continuar."
+                >
+                    <a href="{{ url('subject') }}" class="inline-block bg-blue-600 hover:bg-yellow-400 text-white font-bold py-2 px-4 rounded transition-colors duration-300">
+                        Ir
+                    </a>
+                </x-ui.card>
+            </div>
+
+            <!-- Tarjeta para gestionar docentes -->
+            <div class="bg-white dark:bg-gray-800 overflow-hidden shadow-xl sm:rounded-lg mb-6">
+                <x-ui.card 
+                    title="Gestionar Docentes" 
+                    description="Aquí puedes gestionar y configurar los docentes. Selecciona la opción a continuación para continuar."
+                >
+                    <a href="{{ url('docent') }}" class="inline-block bg-blue-600 hover:bg-yellow-400 text-white font-bold py-2 px-4 rounded transition-colors duration-300">
+                        Ir
+                    </a>
+                </x-ui.card>
+            </div>
+
+            <!-- Tarjeta para gestionar horarios -->
+            <div class="bg-white dark:bg-gray-800 overflow-hidden shadow-xl sm:rounded-lg mb-6">
+                <x-ui.card 
+                    title="Gestionar Horarios" 
+                    description="Aquí puedes gestionar y configurar los horarios de los docentes. Selecciona la opción a continuación para continuar."
+                >
+                    <a href="{{ url('schedule') }}" class="inline-block bg-blue-600 hover:bg-yellow-400 text-white font-bold py-2 px-4 rounded transition-colors duration-300">
+                        Ir
+                    </a>
+                </x-ui.card>
+            </div>
+
+            <!-- Tarjeta para gestionar salones -->
+            <div class="bg-white dark:bg-gray-800 overflow-hidden shadow-xl sm:rounded-lg mb-6">
+                <x-ui.card 
+                    title="Gestionar Salones" 
+                    description="Aquí puedes gestionar y configurar los respectivos salones. Selecciona la opción a continuación para continuar."
+                >
+                    <a href="{{ url('classrooms') }}" class="inline-block bg-blue-600 hover:bg-yellow-400 text-white font-bold py-2 px-4 rounded transition-colors duration-300">
+                        Ir
+                    </a>
+                </x-ui.card>
+            </div>
+
         </div>
     </div>
 </x-app-layout>

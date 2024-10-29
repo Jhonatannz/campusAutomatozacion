@@ -5,7 +5,8 @@
                 <x-authentication-card-logo />
             </div>
 
-            <div class="w-full sm:max-w-2xl mt-6 p-6 bg-white dark:bg-gray-800 shadow-md overflow-hidden sm:rounded-lg prose dark:prose-invert">
+            <div class="w-full sm:max-w-2xl mt-6 p-6 bg-white dark:bg-gray-800 shadow-md overflow-hidden sm:rounded-lg prose dark:prose-invert border border-gray-300 dark:border-gray-700 transition-all duration-300 hover:shadow-lg">
+                <!-- Aquí puedes agregar un estilo adicional si es necesario -->
                 {!! $policy !!}
             </div>
         </div>
