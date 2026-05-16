@@ -17,7 +17,7 @@ class Horarios extends Model
     }
 
 
-    public function horario (){
-        return $this->belongsTo(Horarios::class);
-    }
+    //  public function horario (){
+    //      return $this->belongsTo(Horarios::class);
+    //  }
 }

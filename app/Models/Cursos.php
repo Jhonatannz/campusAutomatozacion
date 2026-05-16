@@ -10,7 +10,7 @@ class Cursos extends Model
     use HasFactory;
 
     protected $table = 'cursos';
-    protected $fillable = ['nom_curso'];
+    protected $fillable = ['nom_curso', 'estado'];
 
     public function semestres (){
         $this->hasMany(Semestres::class,'curso_id');

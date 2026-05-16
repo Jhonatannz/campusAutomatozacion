@@ -14,6 +14,7 @@
                         <div class="w-full md:w-1/2 lg:w-1/4 p-2">
                             <label for="num_semestre" class="block text-sm font-medium text-gray-700">Número Semestre *</label>
                             <select name="num_semestre" id="num_semestre" required class="border border-gray-300 rounded-lg shadow-sm focus:outline-none focus:ring focus:ring-blue-400">
+                                <option value="">Seleccione</option>
                                 @foreach ($options as $option)
                                     <option value="{{ $option['id'] }}">{{ $option['nombre'] }}</option>
                                 @endforeach
@@ -22,13 +23,14 @@
                         <div class="w-full md:w-1/2 lg:w-1/4 p-2">
                             <label for="curso_id" class="block text-sm font-medium text-gray-700">Nombre Curso *</label>
                             <select name="curso_id" id="curso_id" required class="border border-gray-300 rounded-lg shadow-sm focus:outline-none focus:ring focus:ring-blue-400">
+                                <option value="">Seleccione</option>
                                 @foreach ($cursos as $curso)
                                     <option value="{{ $curso->id }}">{{ $curso->nom_curso }}</option>
                                 @endforeach
                             </select>
                         </div>
                     </div>
-                    <x-ui.button 
+                    <x-ui.button dusk="btn-crear"
                         description="Crear" 
                         type="submit" 
                         class="bg-blue-500 hover:bg-blue-700 text-white font-bold py-2 px-4 rounded transition duration-200 ease-in-out mt-4"

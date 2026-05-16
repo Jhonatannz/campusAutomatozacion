@@ -31,11 +31,13 @@ class CourseController extends Controller
      */
     public function store(Request $request)
     {
-        // Validar los datos que llegan del formulario  
-        // nullable
+         // Validar los datos que llegan del formulario  
         $validatedData = $request->validate([
-            'nom_curso' => 'required|string|max:45',
+            'nom_curso' => 'required|string|max:50',
         ]);
+
+        // Asignar el valor del estado a 1
+        $validatedData['estado'] = 1;
 
         // Guardar los datos en la base de datos
         Cursos::create($validatedData);
@@ -86,5 +88,18 @@ class CourseController extends Controller
     public function destroy(string $id)
     {
         //
+    }
+
+    public function statusUpdate($id){
+        // Encuentra el registro por ID
+        $curso = Cursos::findOrFail($id);
+
+        // Cambia su estado (toggle entre 1 y 0)
+        $curso->estado = $curso->estado == 1 ? 0 : 1;
+
+        // Guarda los cambios
+        $curso->save();
+
+        return redirect()->route('course.index')->with('success', 'Curso Inhabilitado exitosamente');
     }
 }

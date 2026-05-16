@@ -59,6 +59,8 @@ class SubjectController extends Controller
         // Guardar los datos en la base de datos
         Materias::create($validatedData);
 
+        $validatedData['estado'] = 1;
+
         // Redireccionar o devolver una respuesta
         return redirect()->route('subject.index')->with('success', 'Materia creada exitosamente');
     }
@@ -120,5 +122,18 @@ class SubjectController extends Controller
     public function destroy(string $id)
     {
         //
+    }
+
+    public function statusUpdate($id){
+        // Encuentra el registro por ID
+        $materia = Materias::findOrFail($id);
+
+        // Cambia su estado (toggle entre 1 y 0)
+        $materia->estado = $materia->estado == 1 ? 0 : 1;
+
+        // Guarda los cambios
+        $materia->save();
+
+        return redirect()->route('subject.index')->with('success', 'Materia Inhabilitado exitosamente');
     }
 }

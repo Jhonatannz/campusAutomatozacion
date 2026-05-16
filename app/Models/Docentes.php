@@ -12,6 +12,7 @@ class Docentes extends Model
     protected $table = 'docentes';
     protected $guarded = ['created_at','updated_at'];
 
+
     public function asignaciones (){
         $this->hasMany(Asignacion::class,'docente_id');
     }

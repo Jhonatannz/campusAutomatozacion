@@ -15,7 +15,7 @@
                             <x-forms.input 
                                 label="Nombre" 
                                 name="nom_curso" 
-                                maxlength="15" 
+                                maxlength="25" 
                                 required="true" 
                                 class="border border-gray-300 rounded-lg shadow-sm focus:outline-none focus:ring focus:ring-blue-400"
                             />
@@ -24,7 +24,7 @@
                             @endif
                         </div>
                     </div>
-                    <x-ui.button 
+                    <x-ui.button dusk="btn-crear"
                         description="Crear" 
                         type="submit" 
                         class="bg-blue-500 hover:bg-blue-700 text-white font-bold py-2 px-4 rounded transition duration-200 ease-in-out mt-4"

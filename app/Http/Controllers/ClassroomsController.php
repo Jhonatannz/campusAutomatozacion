@@ -77,6 +77,8 @@ class ClassroomsController extends Controller
             'tipo_salon' => 'required|string',
             'capacidad' => 'required|string',
         ]);
+        
+        $validatedData['estado'] = 1;
 
         // Guardar los datos en la base de datos
         Salones::create($validatedData);
@@ -148,5 +150,18 @@ class ClassroomsController extends Controller
     public function destroy(string $id)
     {
         //
+    }
+
+    public function statusUpdate($id){
+        // Encuentra el registro por ID
+        $salon = Salones::findOrFail($id);
+
+        // Cambia su estado (toggle entre 1 y 0)
+        $salon->estado = $salon->estado == 1 ? 0 : 1;
+
+        // Guarda los cambios
+        $salon->save();
+
+        return redirect()->route('course.index')->with('success', 'Salon Inhabilitado exitosamente');
     }
 }

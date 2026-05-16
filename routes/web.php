@@ -1,6 +1,7 @@
 <?php
 
-use App\Http\Controllers\AcademicController;
+
+use App\Http\Controllers\AssignmentController;
 use App\Http\Controllers\ClassroomsController;
 use App\Http\Controllers\CourseController;
 use App\Http\Controllers\SemesterController;
@@ -23,12 +24,23 @@ Route::middleware([
     })->name('dashboard');
 });
 
-Route::resource('academic', AcademicController::class);
+
 Route::resource('classrooms', ClassroomsController::class);
 Route::resource('course', CourseController::class);
 Route::resource('subject', SubjectController::class);
 Route::resource('semester', SemesterController::class);
 Route::resource('docent', DocentController::class);
 Route::resource('schedule', ScheduleController::class);
+Route::resource('assignment', AssignmentController::class);
+
+Route::post('statusUpdateCourse/{id}', [CourseController::class, 'statusUpdate']);
+Route::post('statusUpdateSemester/{id}', [SemesterController::class, 'statusUpdate']);
+Route::post('statusUpdateMaterias/{id}', [SubjectController::class, 'statusUpdate']);
+Route::post('statusUpdateDocentes/{id}', [DocentController::class, 'statusUpdate']);
+Route::post('statusUpdateHorarios/{id}', [ScheduleController::class, 'statusUpdate']);
+Route::post('statusUpdateSalones/{id}', [ClassroomsController::class, 'statusUpdate']);
+Route::post('statusUpdateAsignaciones/{id}', [AssignmentController::class, 'statusUpdate']);
+
+
 
 

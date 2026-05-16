@@ -13,7 +13,6 @@ class Salones extends Model
     protected $guarded = ['created_at','updated_at'];
 
     public function asignaciones (){
-        $this->hasMany(Asignacion::class,'salon_id');
+        $this->hasMany(Asignaciones::class,'salon_id');
     }
-
 }

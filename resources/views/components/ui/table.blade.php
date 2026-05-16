@@ -1,6 +1,6 @@
 <div>
     <div class="overflow-x-auto">
-        <table class="table-auto min-w-full divide-y divide-gray-200">
+        <table class="table-auto min-w-full divide-y divide-gray-200 {{ $class ?? '' }}">
             @if (!is_null($columns))
                 <thead>
                     <tr class="bg-gray-50">

@@ -95,6 +95,8 @@ class ScheduleController extends Controller
         // Guardar los datos en la base de datos
         Horarios::create($validatedData);
 
+        $validatedData['estado'] = 1;
+
         // Redireccionar o devolver una respuesta
         return redirect()->route('schedule.index')->with('success', 'Horario creado exitosamente');
     }
@@ -113,7 +115,7 @@ class ScheduleController extends Controller
     public function edit(string $id)
     {
         $horario = Horarios::find($id);
-    $materias = Materias::all();
+        $materias = Materias::all();
     
     $tiposHorario = [
         ['id' => 'diurno', 'nombre' => 'Diurno'],
@@ -164,6 +166,19 @@ class ScheduleController extends Controller
      */
     public function destroy(string $id)
     {
-        //
+        
+    }
+
+    public function statusUpdate($id){
+        // Encuentra el registro por ID
+        $horario = Horarios::findOrFail($id);
+
+        // Cambia su estado (toggle entre 1 y 0)
+        $horario->estado = $horario->estado == 1 ? 0 : 1;
+
+        // Guarda los cambios
+        $horario->save();
+
+        return redirect()->route('schedule.index')->with('success', 'Horario Inhabilitado exitosamente');
     }
 }

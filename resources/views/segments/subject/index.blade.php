@@ -5,7 +5,7 @@
         </a>  
 
         <div class="inline-block float-right">
-            <a href="{{ url('subject/create') }}" class="bg-yellow-500 hover:bg-yellow-600 text-white font-semibold py-2 px-4 rounded-md shadow-lg transition duration-200 ease-in-out transform hover:-translate-y-0.5 hover:scale-105">
+            <a href="{{ url('subject/create') }}" dusk="btn-nuevo-registro" class="bg-yellow-500 hover:bg-yellow-600 text-white font-semibold py-2 px-4 rounded-md shadow-lg transition duration-200 ease-in-out transform hover:-translate-y-0.5 hover:scale-105">
                 Nuevo registro
             </a>
         </div>
@@ -21,7 +21,7 @@
     
             <!-- Tabla con estilo mejorado -->
             <div class="overflow-hidden shadow-lg rounded-lg">
-                <table class="min-w-full bg-white border border-gray-300">
+                <table class="min-w-full bg-white border border-gray-300 paginacion">
                     <!-- Encabezado de la tabla -->
                     <thead>
                         <tr class="bg-blue-200 text-blue-900 text-sm font-bold">
@@ -35,18 +35,28 @@
                     <!-- Cuerpo de la tabla -->
                     <tbody>
                         @forelse ($materias as $materia)
+                            @if ($materia['estado'] != 0)
                             <tr class="hover:bg-gray-100">
                                 <td class="py-4 px-6 text-gray-700 border border-gray-300">{{ $materia['nom_materia'] }}</td>
                                 <td class="py-4 px-6 text-gray-700 border border-gray-300">{{ $materia['creditos'] }}</td>
                                 <td class="py-4 px-6 text-gray-700 border border-gray-300">{{ $materia['semestre']['num_semestre'] }}</td>
                                 <!-- Botón 'Editar' -->
                                 <td class="py-4 px-6 border border-gray-300">
-                                    <a href="{{ url('subject/' . $materia->id . '/edit') }}" title="Editar materia"
-                                       class="bg-yellow-400 hover:bg-yellow-500 text-white font-semibold py-1 px-3 rounded-md transition duration-150 ease-in-out transform hover:scale-105">
+                                    <a href="{{ url('subject/' . $materia->id . '/edit') }}" dusk="btn-editar-materias" title="Editar materia"
+                                       class="bg-yellow-400 hover:bg-yellow-500 text-white font-semibold py-1 px-3 rounded-md transition duration-150 ease-in-out transform hover:scale-105 mr-2">
                                         Editar
                                     </a>
+
+                                    <form action="{{ url('statusUpdateMaterias', $materia['id']) }}" method="POST" style="display: inline;">
+                                        @csrf <!-- Token de protección contra CSRF -->
+                                        <button type="submit" title="Inhabilitar"
+                                                class="bg-yellow-400 hover:bg-yellow-500 text-white font-semibold py-1 px-3 rounded-md transition duration-150 ease-in-out transform hover:scale-105">
+                                            Inhabilitar
+                                        </button>
+                                    </form>
                                 </td>
                             </tr>
+                            @endif
                         @empty
                             <!-- Mensaje si no hay materias -->
                             <tr>
@@ -62,5 +72,5 @@
     </div>
     
 
-    
+    <x-ui.paginacion/>
 </x-app-layout>

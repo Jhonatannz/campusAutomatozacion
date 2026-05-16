@@ -5,7 +5,7 @@
         </a>
 
         <div class="inline-block float-right">
-            <a href="{{ url('semester/create') }}" class="bg-yellow-500 hover:bg-yellow-600 text-white font-semibold py-2 px-4 rounded-md shadow-lg transition duration-200 ease-in-out transform hover:-translate-y-0.5 hover:scale-105">
+            <a href="{{ url('semester/create') }}" dusk="btn-nuevo-registro" class="bg-yellow-500 hover:bg-yellow-600 text-white font-semibold py-2 px-4 rounded-md shadow-lg transition duration-200 ease-in-out transform hover:-translate-y-0.5 hover:scale-105">
                 Nuevo registro
             </a>
         </div>
@@ -21,7 +21,7 @@
     
             <!-- Tabla con estilo mejorado -->
             <div class="overflow-hidden shadow-lg rounded-lg">
-                <table class="min-w-full bg-white border border-gray-300">
+                <table class="min-w-full bg-white border border-gray-300 paginacion">
                     <!-- Encabezado de la tabla -->
                     <thead>
                         <tr class="bg-blue-200 text-blue-900 text-sm font-bold">
@@ -35,17 +35,27 @@
                     <!-- Cuerpo de la tabla -->
                     <tbody>
                         @forelse ($semestres as $semestre)
+                            @if ($semestre['estado'] != 0)
                             <tr class="hover:bg-gray-100">
                                 <td class="py-4 px-6 text-gray-700 border border-gray-300">{{ $semestre['num_semestre'] }}</td>
                                 <td class="py-4 px-6 text-gray-700 border border-gray-300">{{ $semestre['curso']['nom_curso'] }}</td>
                                 <!-- Botón 'Editar' -->
                                 <td class="py-4 px-6 border border-gray-300">
-                                    <a href="{{ url('semester/' . $semestre->id . '/edit') }}" title="Editar semestre"
-                                       class="bg-yellow-400 hover:bg-yellow-500 text-white font-semibold py-1 px-3 rounded-md transition duration-150 ease-in-out transform hover:scale-105">
+                                    <a href="{{ url('semester/' . $semestre->id . '/edit') }}" dusk="btn-editar-semestre" title="Editar semestre"
+                                       class="bg-yellow-400 hover:bg-yellow-500 text-white font-semibold py-1 px-3 rounded-md transition duration-150 ease-in-out transform hover:scale-105 mr-2">
                                         Editar
                                     </a>
+
+                                    <form action="{{ url('statusUpdateSemester', $semestre['id']) }}" method="POST" style="display: inline;">
+                                        @csrf <!-- Token de protección contra CSRF -->
+                                        <button type="submit" title="Inhabilitar"
+                                                class="bg-yellow-400 hover:bg-yellow-500 text-white font-semibold py-1 px-3 rounded-md transition duration-150 ease-in-out transform hover:scale-105">
+                                            Inhabilitar
+                                        </button>
+                                    </form>
                                 </td>
                             </tr>
+                            @endif
                         @empty
                             <!-- Mensaje si no hay semestres -->
                             <tr>
@@ -59,5 +69,5 @@
             </div>
         </div>
     </div>
-    
+    <x-ui.paginacion/>
 </x-app-layout>

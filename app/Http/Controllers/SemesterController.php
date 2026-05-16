@@ -16,7 +16,7 @@ class SemesterController extends Controller
         $semestres = Semestres::with('curso')->get(); // Cargar la relación curso
 
         return view('segments/semester/index', [
-            'columns' => ['nombre', 'curso', 'acciones'],
+            'columns' => ['# semestre', 'Programa', 'acciones'],
             'semestres' => $semestres
         ]);
     }
@@ -57,6 +57,8 @@ class SemesterController extends Controller
 
         // Guardar los datos en la base de datos
         Semestres::create($validatedData);
+
+        $validatedData['estado'] = 1;
 
         // Redireccionar o devolver una respuesta
         return redirect()->route('semester.index')->with('success', 'Semestre creado exitosamente');
@@ -99,7 +101,7 @@ class SemesterController extends Controller
     public function update(Request $request, string $id)
     {
         $validatedData = $request->validate([
-            'num_semestre' => 'required|string|max:45',
+            'num_semestre' => 'required|int|max:3',
             'curso_id' => 'required|string|max:45',
         ]);
     
@@ -118,5 +120,18 @@ class SemesterController extends Controller
     public function destroy(string $id)
     {
         //
+    }
+
+    public function statusUpdate($id){
+        // Encuentra el registro por ID
+        $semestre = Semestres::findOrFail($id);
+
+        // Cambia su estado (toggle entre 1 y 0)
+        $semestre->estado = $semestre->estado == 1 ? 0 : 1;
+
+        // Guarda los cambios
+        $semestre->save();
+
+        return redirect()->route('semester.index')->with('success', 'Semestre Inhabilitado exitosamente');
     }
 }

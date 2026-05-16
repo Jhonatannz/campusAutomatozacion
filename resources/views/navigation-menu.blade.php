@@ -33,6 +33,9 @@
                     <x-nav-link href="{{ url('classrooms') }}" :active="request()->is('classrooms')">
                         Salones
                     </x-nav-link>
+                    <x-nav-link href="{{ url('assignment') }}" :active="request()->is('assignment')">
+                        Asignacion
+                    </x-nav-link>
                 </div>
             </div>
 
@@ -143,23 +146,26 @@
             <x-responsive-nav-link href="{{ route('dashboard') }}" :active="request()->routeIs('dashboard')">
                 {{ __('Dashboard') }}
             </x-responsive-nav-link>
-            <x-responsive-nav-link href="{{ url('course') }}" :active="request()->is('course')">
+            <x-responsive-nav-link href="{{ url('course') }}" dusk="btn-cursos" :active="request()->is('course')">
                 Cursos
             </x-responsive-nav-link>
-            <x-responsive-nav-link href="{{ url('semester') }}" :active="request()->is('semester')">
+            <x-responsive-nav-link href="{{ url('semester') }}" dusk="btn-semestres" :active="request()->is('semester')">
                 Semestres
             </x-responsive-nav-link>
-            <x-responsive-nav-link href="{{ url('subject') }}" :active="request()->is('subject')">
+            <x-responsive-nav-link href="{{ url('subject') }}" dusk="btn-materias" :active="request()->is('subject')">
                 Materias
             </x-responsive-nav-link>
-            <x-responsive-nav-link href="{{ url('docent') }}" :active="request()->is('docent')">
+            <x-responsive-nav-link href="{{ url('docent') }}" dusk="btn-docentes" :active="request()->is('docent')">
                 Docentes
             </x-responsive-nav-link>
-            <x-responsive-nav-link href="{{ url('schedule') }}" :active="request()->is('schedule')">
+            <x-responsive-nav-link href="{{ url('schedule') }}" dusk="btn-horarios" :active="request()->is('schedule')">
                 Horarios
             </x-responsive-nav-link>
-            <x-responsive-nav-link href="{{ url('classrooms') }}" :active="request()->is('classrooms')">
+            <x-responsive-nav-link href="{{ url('classrooms') }}" dusk="btn-salones" :active="request()->is('classrooms')">
                 Salones
+            </x-responsive-nav-link>
+            <x-responsive-nav-link dusk="btn-asignar" href="{{ url('assignment') }}" :active="request()->is('assignment')">
+                Asignar
             </x-responsive-nav-link>
         </div>
 

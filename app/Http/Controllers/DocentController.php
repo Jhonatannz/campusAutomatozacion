@@ -46,6 +46,8 @@ class DocentController extends Controller
         // Guardar los datos en la base de datos
         Docentes::create($validatedData);
 
+        $validatedData['estado'] = 1;
+
         // Redireccionar o devolver una respuesta
         return redirect()->route('docent.index')->with('success', 'Docente registrado exitosamente');
     }
@@ -97,5 +99,18 @@ class DocentController extends Controller
     public function destroy(string $id)
     {
         //
+    }
+
+    public function statusUpdate($id){
+        // Encuentra el registro por ID
+        $docente = Docentes::findOrFail($id);
+
+        // Cambia su estado (toggle entre 1 y 0)
+        $docente->estado = $docente->estado == 1 ? 0 : 1;
+
+        // Guarda los cambios
+        $docente->save();
+
+        return redirect()->route('semester.index')->with('success', 'Docente Inhabilitado exitosamente');
     }
 }
